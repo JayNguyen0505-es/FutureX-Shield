@@ -57,20 +57,6 @@ Future X thresholds used in the demo (from the DNSE derivatives FAQ example, to 
 | 17.71% | Auto Deal Top-up refills the Deal back to 18.48% |
 | 17.35% | The Deal is force-closed |
 
-## The evidence
-
-Without DNSE customer data, the team replayed **real VN30F1M daily prices** on simulated accounts that follow Future X rules: 12 rolling six-month runs (one starting each month, Apr 2025 – Mar 2026), 120 million VND each.
-
-| Question | Result |
-|---|---|
-| Do traders holding several Deals get force-closed more? | **38 vs 0** force-closed Deals (up to 3 Deals vs 1 Deal, same entry signals, top-up on) |
-| Is Auto Deal Top-up the cause? | With top-up off, both groups are force-closed at **0.96–1.08×** the same rate |
-| Is it the number of Deals or of contracts? | Contracts: one single Deal still gives **35 vs 38** force-closed contracts |
-| Does Shield need to run in real time? | Computed only at each close, it would have flagged red in advance for just **16%** (6/38) of force-closes |
-| Do the matrices tell Deals apart? | Across 479 multi-Deal snapshots: different cells **29%** of the time (A × B) and **94%** (A × C) |
-
-Every figure above is reproduced in this repo by `tools/l10_sim.js` and checked row by row against the team's original Python output in `tests/test_sim.js`.
-
 ## The demo
 
 The page is a long-form proposal (Overview, Problem, Evidence, Solution, Audience, Guardrails, Data) plus a **Demo** tab with four interactive demos, all driven by the same engine:
@@ -81,15 +67,6 @@ The page is a long-form proposal (Overview, Problem, Evidence, Solution, Audienc
 4. **Real portfolio.** Two sample traders replayed session by session on 411 sessions of real VN30F1M prices (Jan 2025 – Aug 2026). Insert your own decisions at any session and see what changes.
 
 Bilingual (Vietnamese / English), deep-linkable (e.g. `#/demo/atl`), responsive, and works offline.
-
-## Tech stack
-
-- **Vanilla JavaScript, HTML and CSS.** No framework, no backend, no runtime dependencies.
-- **Custom SVG 3D renderer** (`src/cube3d.js`): turntable rotation with inertia, pinch / Ctrl-scroll zoom, hover cards with axis guides, full-screen mode, and respect for `prefers-reduced-motion`.
-- **Single-file build.** `build.js` inlines scripts, styles, fonts and images into one self-contained `dist/index.html` (~2.6 MB) that opens straight from disk.
-- **Strict Content-Security-Policy** with a sha256 hash of the built script, so a hand-edited `dist/` file will not run.
-- **Testing:** Node test scripts plus Playwright end-to-end tests in a real browser.
-- **Hosting:** Cloudflare Workers (static assets only); CI on GitHub Actions.
 
 ## Project structure
 
