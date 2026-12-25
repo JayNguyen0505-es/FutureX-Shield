@@ -42,25 +42,6 @@ Shield runs a single rules-based calculation engine (no machine learning) built 
 - **Attribution Matrix (A × C)**, shown when the account is in danger: which Deal drained the reserve, and which will push the account over the line?
 - **Guardrails.** Shield describes and never recommends (Securities Law 54/2019), requires opt-in consent (Law 91/2025, Decree 356/2025), is never used to cut limits or score customers, and reads thresholds from DNSE systems in real time rather than hard-coding them.
 
-Future X thresholds used in the demo (from the DNSE derivatives FAQ example, to be confirmed by DNSE **[A]**):
-
-| Margin ratio | Meaning |
-|---|---|
-| 18.48% | Required to open a Deal |
-| 17.71% | Auto Deal Top-up refills the Deal back to 18.48% |
-| 17.35% | The Deal is force-closed |
-
-## The demo
-
-The page is a long-form proposal (Overview, Problem, Evidence, Solution, Audience, Guardrails, Data) plus a **Demo** tab with four interactive demos, all driven by the same engine:
-
-1. **At order time.** An order ticket with a Shield card that recalculates the score before the order is placed, lists Deals closest to force-close, and shows three "if… then…" ways back to green.
-2. **Two-way Shield.** The buffer gauge and both matrices, before and after opening one more contract.
-3. **Scenarios.** Chain opens, closes, deposits and price shocks, and watch every Deal move inside the 3D cube. The cube auto-rotates to the Attribution face when the score turns red.
-4. **Real portfolio.** Two sample traders replayed session by session on 411 sessions of real VN30F1M prices (Jan 2025 – Aug 2026). Insert your own decisions at any session and see what changes.
-
-Bilingual (Vietnamese / English), deep-linkable (e.g. `#/demo/atl`), responsive, and works offline.
-
 ## Project structure
 
 ```
