@@ -10,13 +10,6 @@
 </p>
 
 <p align="center">
-  <a href="https://future-x-shield.pages.dev/"><b>Live demo</b></a> ·
-  <a href="#run-it-locally">Run locally</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#the-evidence">Evidence</a>
-</p>
-
-<p align="center">
   🏆 <b>Champion, Future Business Analyst (FBA) Season 6, 2026</b> · Team <b>ROAD TO 30</b> · DNSE Securities case
 </p>
 
